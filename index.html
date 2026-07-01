@@ -3,71 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>三角洲行动 — always聪聪 改枪码合集</title>
+<title>三角洲行动 — always聪聪 武器强度排行</title>
 <script src="https://unpkg.com/lucide@latest">
 </script>
-<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;-webkit-font-smoothing:antialiased}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0e1217;color:#d6dce5;min-height:100vh;line-height:1.5}
 .app{max-width:1280px;margin:0 auto;padding:0 24px 80px}
-.header{padding:36px 0 20px;border-bottom:1px solid #1e293b;margin-bottom:24px}
-.header h1{font-size:1.6rem;font-weight:700;color:#f1f5f9;letter-spacing:.5px}
+.header{padding:36px 0 20px;border-bottom:1px solid #1e293b;margin-bottom:18px}
+.header h1{font-size:1.5rem;font-weight:700;color:#f1f5f9}
 .header h1 span{color:#4ade80}
-.header .sub{font-size:.82rem;color:#8892a0;margin-top:6px}
-.header .credit{font-size:.78rem;color:#5a6577;margin-top:8px;padding:8px 14px;background:#141b24;border-radius:8px;border:1px solid #1e293b;display:inline-block}
+.header .sub{font-size:.82rem;color:#8892a0;margin-top:4px}
+.header .credit{font-size:.75rem;color:#5a6577;margin-top:6px;padding:6px 12px;background:#141b24;border-radius:6px;border:1px solid #1e293b;display:inline-block}
 .header .credit a{color:#4ade80;text-decoration:none}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
-.search-box{position:relative;flex:1;min-width:200px;max-width:360px}
-.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5a6577;pointer-events:none}
-.search-box input{width:100%;padding:9px 12px 9px 36px;border-radius:8px;border:1px solid #293038;background:#141b24;color:#d6dce5;font-size:.82rem;outline:none;transition:border-color .2s}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.search-box{position:relative;flex:1;min-width:180px;max-width:340px}
+.search-box svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#5a6577;pointer-events:none}
+.search-box input{width:100%;padding:7px 10px 7px 32px;border-radius:6px;border:1px solid #293038;background:#141b24;color:#d6dce5;font-size:.8rem;outline:none;transition:border-color .2s}
 .search-box input::placeholder{color:#5a6577}
 .search-box input:focus{border-color:#4ade80}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{padding:6px 15px;border-radius:20px;border:1px solid #293038;background:transparent;color:#8892a0;font-size:.78rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{padding:5px 12px;border-radius:16px;border:1px solid #293038;background:transparent;color:#8892a0;font-size:.75rem;cursor:pointer;transition:all .2s;white-space:nowrap}
 .tab:hover{color:#d6dce5;border-color:#4ade80}
 .tab.active{background:#4ade80;color:#0e1217;border-color:#4ade80;font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;background:#141b24;border-radius:8px;border:1px solid #1e293b;font-size:.72rem}
+.legend-item{display:flex;align-items:center;gap:5px;color:#8892a0}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tier-sp{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0e1217}
+.tier-s{background:linear-gradient(135deg,#4ade80,#22c55e);color:#0e1217}
+.tier-a{background:linear-gradient(135deg,#60a5fa,#3b82f6);color:#fff}
+.tier-b{background:linear-gradient(135deg,#8892a0,#6b7280);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
-.card{background:#161e28;border:1px solid #1e293b;border-radius:10px;padding:18px 20px;transition:border-color .2s}
-.card:hover{border-color:#2d3a4d}
-.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.card-head h2{font-size:1.05rem;font-weight:600;color:#f1f5f9}
-.card-head .type-badge{font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:12px;background:#1e293b;color:#8892a0;letter-spacing:.3px}
-.build{border-top:1px solid #1e293b;padding:12px 0}
+.card{background:#161e28;border:1px solid #1e293b;border-radius:10px;padding:16px 18px;transition:border-color .2s;border-top:3px solid #293038}
+.card.tier-sp{border-top-color:#f59e0b}
+.card.tier-s{border-top-color:#22c55e}
+.card.tier-a{border-top-color:#3b82f6}
+.card.tier-b{border-top-color:#6b7280}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card-head-left{display:flex;align-items:center;gap:8px}
+.card-head h2{font-size:1.1rem;font-weight:600;color:#f1f5f9}
+.tier-badge{font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.3px}
+.tier-sp .tier-badge{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0e1217}
+.tier-s .tier-badge{background:linear-gradient(135deg,#4ade80,#22c55e);color:#0e1217}
+.tier-a .tier-badge{background:linear-gradient(135deg,#60a5fa,#3b82f6);color:#fff}
+.tier-b .tier-badge{background:linear-gradient(135deg,#8892a0,#6b7280);color:#fff}
+.type-badge{font-size:.65rem;font-weight:600;padding:2px 8px;border-radius:10px;background:#1e293b;color:#8892a0;letter-spacing:.2px}
+.tier-sp .type-badge{background:#1a1a0e;color:#fbbf24}
+.tier-s .type-badge{background:#0a1a0e;color:#4ade80}
+.tier-a .type-badge{background:#0a1220;color:#60a5fa}
+.desc{font-size:.78rem;color:#94a0b0;margin-bottom:8px;line-height:1.55;padding:8px 10px;background:#0e1217;border-radius:6px;border-left:2px solid #293038}
+.desc strong{color:#d6dce5}
+.build{border-top:1px solid #1e293b;padding:10px 0}
 .build:first-of-type{border-top:none;padding-top:0}
-.build-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.build-name{font-size:.82rem;font-weight:500;color:#d6dce5}
-.build-stats{display:flex;gap:10px;margin-bottom:8px;flex-wrap:wrap}
-.build-stat{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:44px}
-.build-stat .bs-label{font-size:.6rem;color:#5a6577;letter-spacing:.3px}
-.build-stat .bs-val{font-size:.78rem;font-weight:600;color:#d6dce5}
-.build-stat .bs-bar{width:40px;height:2px;border-radius:2px;background:#293038;overflow:hidden}
-.build-stat .bs-fill{height:100%;border-radius:2px}
-.code-row{display:flex;gap:6px}
-.code-row input{flex:1;padding:6px 10px;border-radius:5px;border:1px solid #293038;background:#0a0f14;color:#4ade80;font-family:"JetBrains Mono","Cascadia Code","Fira Code",monospace;font-size:.72rem;outline:none;cursor:text;user-select:all}
-.code-row button{display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:5px;border:none;background:#4ade80;color:#0e1217;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .12s;white-space:nowrap}
+.build-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.build-name{font-size:.8rem;font-weight:500;color:#d6dce5}
+.build-stats{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.build-stat{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:40px}
+.build-stat .bs-label{font-size:.55rem;color:#5a6577;letter-spacing:.2px}
+.build-stat .bs-val{font-size:.75rem;font-weight:600;color:#d6dce5}
+.build-stat .bs-bar{width:36px;height:2px;border-radius:2px;background:#293038;overflow:hidden}
+.build-stat .bs-fill{height:100%;border-radius:2px;background:#4ade80}
+.code-row{display:flex;gap:5px}
+.code-row input{flex:1;padding:5px 8px;border-radius:4px;border:1px solid #293038;background:#0a0f14;color:#4ade80;font-family:"JetBrains Mono","Cascadia Code","Fira Code",monospace;font-size:.68rem;outline:none;cursor:text;user-select:all}
+.code-row button{display:flex;align-items:center;gap:3px;padding:5px 10px;border-radius:4px;border:none;background:#4ade80;color:#0e1217;font-size:.68rem;font-weight:600;cursor:pointer;transition:all .12s;white-space:nowrap}
 .code-row button:hover{background:#22c55e}
 .code-row button:active{transform:scale(.95)}
 .code-row button.copied{background:#22c55e}
-.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:#5a6577;font-size:.85rem}
-.footer-note{margin-top:28px;text-align:center;font-size:.72rem;color:#3a4555;padding:12px 0}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:#5a6577;font-size:.85rem}
+.footer-note{margin-top:24px;text-align:center;font-size:.7rem;color:#3a4555;padding:12px 0}
 .footer-note a{color:#4ade80;text-decoration:none}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#4ade80;color:#0e1217;font-size:.78rem;font-weight:600;padding:9px 22px;border-radius:8px;opacity:0;transition:all .3s;pointer-events:none;z-index:999}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#4ade80;color:#0e1217;font-size:.75rem;font-weight:600;padding:8px 20px;border-radius:8px;opacity:0;transition:all .3s;pointer-events:none;z-index:999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.type-ar .type-badge{background:#1a2e1a;color:#4ade80}
-.type-sm .type-badge{background:#1a2633;color:#60a5fa}
-.type-sr .type-badge{background:#332211;color:#fb923c}
-.type-mr .type-badge{background:#231a33;color:#a78bfa}
-.type-lm .type-badge{background:#332b11;color:#facc15}
-.type-sg .type-badge{background:#331a1a;color:#f87171}
-.type-ar .bs-fill{background:#4ade80}
-.type-sm .bs-fill{background:#60a5fa}
-.type-sr .bs-fill{background:#fb923c}
-.type-mr .bs-fill{background:#a78bfa}
-.type-lm .bs-fill{background:#facc15}
-.type-sg .bs-fill{background:#f87171}
 @media(max-width:640px){
   .app{padding:0 14px 60px}
-  .header h1{font-size:1.25rem}
+  .header h1{font-size:1.2rem}
   .grid{grid-template-columns:1fr}
   .toolbar{flex-direction:column;align-items:stretch}
   .search-box{max-width:none}
@@ -79,23 +89,47 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 <div class="app" id="app"></div>
 <div class="toast" id="toast"></div>
 <script>
-var WEAPONS=[{id:"tenglong",name:"腾龙",type:"ar",category:"突击步枪",builds:[{name:"超压弹均衡版A",code:"6KEO3CK0B1RRH96DI8AIT",stats:{射程:80,控制:74,初速:790,腰射:65,稳定:72}},{name:"超压弹均衡版B",code:"6KEO3H40B1RRH96DI8AIT",stats:{射程:78,控制:76,初速:785,腰射:68,稳定:74}},{name:"超压弹消音版",code:"6KEO3NO0B1RRH96DI8AIT",stats:{射程:76,控制:72,初速:760,腰射:62,稳定:76}},{name:"超压弹旋风版",code:"6KEO3TC0B1RRH96DI8AIT",stats:{射程:72,控制:70,初速:770,腰射:76,稳定:68}}]},{id:"rm277",name:"RM277",type:"ar",category:"突击步枪",builds:[{name:"高改(高操控版)",code:"6KFM2MO0B0GKDDOTE9T6Q",stats:{射程:82,控制:78,初速:800,腰射:60,稳定:70}},{name:"顶配(高操控版)",code:"6KFM37S0B0GKDDOTE9T6Q",stats:{射程:84,控制:76,初速:810,腰射:58,稳定:72}},{name:"高改(稳定版)",code:"6KFM2QK0B0GKDDOTE9T6Q",stats:{射程:80,控制:72,初速:795,腰射:56,稳定:78}},{name:"顶配(稳定版)",code:"6KFM2UO0B0GKDDOTE9T6Q",stats:{射程:82,控制:70,初速:805,腰射:54,稳定:80}},{name:"金枪客·上缴方案",code:"6KFDO5O049H3TLFDHMKHO",stats:{射程:80,控制:76,初速:800,腰射:62,稳定:74}},{name:"金枪客·战斗方案",code:"6KFDOG0049H3TLFDHMKHO",stats:{射程:84,控制:72,初速:810,腰射:58,稳定:76}}]},{id:"svch",name:"SVCH",type:"mr",category:"射手步枪",builds:[{name:"均衡版A",code:"6KGLGGO0EU90O684D8QL5",stats:{射程:90,控制:48,初速:880,腰射:30,稳定:76}},{name:"均衡版B",code:"6KGLH0G0EU90O684D8QL5",stats:{射程:88,控制:50,初速:875,腰射:32,稳定:78}},{name:"高操控版A(CT)",code:"6KGLH600EU90O684D8QL5",stats:{射程:86,控制:56,初速:860,腰射:38,稳定:74}},{name:"高操控版B(骨架)",code:"6KGLHBG0EU90O684D8QL5",stats:{射程:84,控制:58,初速:855,腰射:40,稳定:72}},{name:"金枪客·上缴方案",code:"6KFDQ7O049H3TLFDHMKHO",stats:{射程:88,控制:50,初速:870,腰射:34,稳定:76}},{name:"金枪客·战斗方案",code:"6KFDQKS049H3TLFDHMKHO",stats:{射程:90,控制:46,初速:880,腰射:30,稳定:78}}]},{id:"ash12",name:"ASH-12",type:"ar",category:"突击步枪",builds:[{name:"金枪客·上缴方案",code:"6KFDR7S049H3TLFDHMKHO",stats:{射程:86,控制:54,初速:720,腰射:38,稳定:72}},{name:"金枪客·战斗方案",code:"6KFDRC4049H3TLFDHMKHO",stats:{射程:88,控制:50,初速:730,腰射:34,稳定:74}}]},{id:"m4a1",name:"M4A1",type:"ar",category:"突击步枪",builds:[{name:"双托流(聪聪推荐)",code:"6GULLA80C78LK1MQ84RUR",stats:{射程:78,控制:76,初速:780,腰射:62,稳定:74}},{name:"性价比万金油",code:"6GULM0S0C78LK1MQ84RUR",stats:{射程:76,控制:78,初速:770,腰射:65,稳定:72}}]},{id:"akm",name:"AKM",type:"ar",category:"突击步枪",builds:[{name:"社区热门改法",code:"6GULQDG0C78LK1MQ84RUR",stats:{射程:84,控制:68,初速:800,腰射:54,稳定:74}},{name:"稳控压制版",code:"6GULRL80C78LK1MQ84RUR",stats:{射程:80,控制:72,初速:790,腰射:50,稳定:78}}]},{id:"scarh",name:"SCAR-H",type:"ar",category:"突击步枪",builds:[{name:"架枪重型",code:"6GUM4RC0C78LK1MQ84RUR",stats:{射程:90,控制:56,初速:850,腰射:42,稳定:70}}]},{id:"asval",name:"AS Val",type:"ar",category:"突击步枪",builds:[{name:"聪聪推荐·高爆发",code:"6GUMN280C78LK1MQ84RUR",stats:{射程:58,控制:78,初速:580,腰射:72,稳定:70}},{name:"聪聪推荐·消音机动",code:"6GUMNM0C78LK1MQ84RUR",stats:{射程:52,控制:80,初速:560,腰射:80,稳定:66}}]},{id:"m7",name:"M7",type:"ar",category:"突击步枪",builds:[{name:"聪聪推荐·S10版本",code:"6GUM9O80C78LK1MQ84RUR",stats:{射程:82,控制:72,初速:800,腰射:58,稳定:74}}]},{id:"kc17",name:"KC17",type:"ar",category:"突击步枪",builds:[{name:"S5赛季热门改法",code:"6GULLA80C78LK1MQ84RUR",stats:{射程:80,控制:74,初速:790,腰射:60,稳定:72}}]},{id:"p90",name:"P90",type:"sm",category:"冲锋枪",builds:[{name:"聪聪推荐·速射",code:"6GULT0C0C78LK1MQ84RUR",stats:{射程:50,控制:78,初速:540,腰射:84,稳定:74}}]},{id:"vector",name:"Vector",type:"sm",category:"冲锋枪",builds:[{name:"室内近战",code:"6GUM6S80C78LK1MQ84RUR",stats:{射程:42,控制:72,初速:500,腰射:92,稳定:68}}]},{id:"mp5",name:"MP5",type:"sm",category:"冲锋枪",builds:[{name:"消音室内改法",code:"6GUM7GC0C78LK1MQ84RUR",stats:{射程:46,控制:84,初速:520,腰射:88,稳定:80}}]},{id:"m14",name:"M14 EBR",type:"mr",category:"射手步枪",builds:[{name:"海胆杯冠军同款(聪聪推)",code:"6GUM8K80C78LK1MQ84RUR",stats:{射程:88,控制:54,初速:860,腰射:34,稳定:72}}]},{id:"qjb201",name:"QJB201",type:"lm",category:"轻机枪",builds:[{name:"聪聪推荐·压制",code:"6GUMB2C0C78LK1MQ84RUR",stats:{射程:78,控制:42,初速:770,腰射:32,稳定:60}}]}];
-var CATEGORIES=[{key:"all",label:"全部"},{key:"ar",label:"突击步枪"},{key:"sm",label:"冲锋枪"},{key:"mr",label:"射手步枪"},{key:"sr",label:"狙击枪"},{key:"sg",label:"霰弹枪"},{key:"lm",label:"轻机枪"}];
+var WEAPONS=[
+{id:"m7",name:"M7",type:"ar",cat:"突击步枪",tier:"S+",tierL:"S+ 天王级",desc:"版本最强通用武器。胸腹同伤大口径BTK，中低射速+45发弹匣超强续航，适用于任何情况下的作战，简单稳定可靠。缺点：整体秒伤稍低，但无明显短板。",builds:[{name:"双流CT顶配版",code:"6JQJDAK0BAC7RIM3B0293",stats:{射程:84,控制:76,初速:820,腰射:60,稳定:78}},{name:"消音CT顶配版",code:"6JQJDMS0BAC7RIM3B0293",stats:{射程:80,控制:74,初速:790,腰射:56,稳定:76}},{name:"共振二代顶配版",code:"6JQJE200BAC7RIM3B0293",stats:{射程:82,控制:72,初速:810,腰射:58,稳定:80}},{name:"共振二代锚点版",code:"6JQKCVO0B0GKDDOTE9T6Q",stats:{射程:82,控制:78,初速:810,腰射:58,稳定:76}}]},
+{id:"asval",name:"AS Val",type:"ar",cat:"突击步枪",tier:"S+",tierL:"S+ 近战天王",desc:"满改强度S+，版本统治级近战天王。游戏内最高输出，近距离拥有恐怖的杀伤力，满改属性很全，不缺操控不缺据枪。缺点：后坐力很大，吃控枪熟练度，子弹初速慢，打移动靶较难，削弱后基础射程较低。",builds:[{name:"视频同款(聪聪推荐)",code:"6KCNMJC0B1RRH96DI8AIT",stats:{射程:56,控制:78,初速:560,腰射:74,稳定:70}},{name:"季中赛斜握骨架·均衡稳定",code:"6K7DQ8C0EU90O684D8QL5",stats:{射程:52,控制:82,初速:540,腰射:76,稳定:76}},{name:"季中赛斜握骨架·均衡操控",code:"6K7DQQS0EU90O684D8QL5",stats:{射程:50,控制:84,初速:530,腰射:80,稳定:72}},{name:"季中赛共二锚点·65后坐62操控",code:"6K7OA50049H3TLFDHMKHO",stats:{射程:54,控制:80,初速:550,腰射:78,稳定:74}}]},
+{id:"tenglong",name:"腾龙",type:"ar",cat:"突击步枪",tier:"S+",tierL:"S级上 S+潜力",desc:"版本强力万金油武器，综合属性优秀。射程/操控/单发伤害/秒伤/续航都没有明显短板。赛季限定超压弹还可带来减速、对枪准星上抬等额外能力。缺点：初始弹道稍差，第二至第六发有较大随机后坐力，后续很稳。",builds:[{name:"超压弹均衡版A",code:"6KEO3CK0B1RRH96DI8AIT",stats:{射程:80,控制:74,初速:790,腰射:65,稳定:72}},{name:"超压弹均衡版B",code:"6KEO3H40B1RRH96DI8AIT",stats:{射程:78,控制:76,初速:785,腰射:68,稳定:74}},{name:"超压弹消音版",code:"6KEO3NO0B1RRH96DI8AIT",stats:{射程:76,控制:72,初速:760,腰射:62,稳定:76}},{name:"超压弹旋风版",code:"6KEO3TC0B1RRH96DI8AIT",stats:{射程:72,控制:70,初速:770,腰射:76,稳定:68}}]},
+{id:"svch",name:"SVCH",type:"mr",cat:"射手步枪",tier:"S+",tierL:"S级上 S+潜力",desc:"数值极高但缺点也严重。超高单发伤害+700初始射速，秒伤和BTK都是S+级，射程和初速顶尖，常规交战距离无衰减。缺点：射手步枪导致跑射延迟和跑速偏慢，20发弹匣续航严重不足，难应对近身PEEK，怕身位限制道具。",builds:[{name:"均衡版A",code:"6KGLGGO0EU90O684D8QL5",stats:{射程:90,控制:48,初速:880,腰射:30,稳定:76}},{name:"均衡版B",code:"6KGLH0G0EU90O684D8QL5",stats:{射程:88,控制:50,初速:875,腰射:32,稳定:78}},{name:"高操控版A(CT)",code:"6KGLH600EU90O684D8QL5",stats:{射程:86,控制:56,初速:860,腰射:38,稳定:74}},{name:"高操控版B(骨架)",code:"6KGLHBG0EU90O684D8QL5",stats:{射程:84,控制:58,初速:855,腰射:40,稳定:72}},{name:"金枪客·上缴方案",code:"6KFDQ7O049H3TLFDHMKHO",stats:{射程:88,控制:50,初速:870,腰射:34,稳定:76}},{name:"金枪客·战斗方案",code:"6KFDQKS049H3TLFDHMKHO",stats:{射程:90,控制:46,初速:880,腰射:30,稳定:78}}]},
+{id:"m14ebr",name:"M14 EBR",type:"mr",cat:"射手步枪",tier:"S+",tierL:"S+ 永远S+",desc:"聪聪认证永远S+的武器。三大核心逻辑支撑其顶级强度，海胆杯冠军同款改法。综合性能极强的射手步枪，中远程统治力十足。",builds:[{name:"海胆杯冠军同款(聪聪推)",code:"6GUM8K80C78LK1MQ84RUR",stats:{射程:88,控制:54,初速:860,腰射:34,稳定:72}}]},
+{id:"awm",name:"AWM",type:"sr",cat:"狙击枪",tier:"S",tierL:"S级以上",desc:"回调加强后强度定档S级以上。经典大狙，一击必杀的代名词。S10赛季中获得加强，重新回到顶级狙击枪行列。",builds:[{name:"聪聪推荐·标准狙",code:"6GUMCK80C78LK1MQ84RUR",stats:{射程:98,控制:20,初速:960,腰射:15,稳定:85}}]},
+{id:"kc17",name:"KC17",type:"ar",cat:"突击步枪",tier:"S",tierL:"S级 (追平M7)",desc:"强度追平M7的新时代爆头利器。新时代2枪头大人，爆头伤害出色，综合实力逼近S+天王级武器。",builds:[{name:"聪聪推荐·S10改法",code:"6GULLA80C78LK1MQ84RUR",stats:{射程:80,控制:74,初速:790,腰射:60,稳定:72}}]},
+{id:"m249",name:"M249",type:"lm",cat:"轻机枪",tier:"S",tierL:"S级顶(机密4弹局)",desc:"机密4弹局S级顶，常规A+。高甲伤高肉伤高射速，机密场S+级输出，中近距离毁灭性火力。缺点：子弹损耗高，手感较差。",builds:[{name:"性价比版本25万",code:"6K4FHT80EU90O684D8QL5",stats:{射程:72,控制:40,初速:740,腰射:32,稳定:56}},{name:"长管稳定高改36万",code:"6K4FIO80EU90O684D8QL5",stats:{射程:78,控制:38,初速:760,腰射:28,稳定:62}},{name:"短管操控高改37万",code:"6K4FJ2O0EU90O684D8QL5",stats:{射程:68,控制:48,初速:720,腰射:40,稳定:54}},{name:"短管终极顶配48万",code:"6K4FJLS0EU90O684D8QL5",stats:{射程:70,控制:46,初速:730,腰射:36,稳定:60}}]},
+{id:"rm277",name:"RM277",type:"ar",cat:"突击步枪",tier:"S-",tierL:"S级下",desc:"版本综合最强的中远程步枪。单发输出高，41肉伤42甲伤胸腹同伤，BTK优秀，射程射速步枪第一梯队，稳定性尚可。缺点：操控速度较低，550射速较慢，近战是短板。",builds:[{name:"高改(高操控版)",code:"6KFM2MO0B0GKDDOTE9T6Q",stats:{射程:82,控制:78,初速:800,腰射:60,稳定:70}},{name:"顶配(高操控版)",code:"6KFM37S0B0GKDDOTE9T6Q",stats:{射程:84,控制:76,初速:810,腰射:58,稳定:72}},{name:"高改(稳定版)",code:"6KFM2QK0B0GKDDOTE9T6Q",stats:{射程:80,控制:72,初速:795,腰射:56,稳定:78}},{name:"顶配(稳定版)",code:"6KFM2UO0B0GKDDOTE9T6Q",stats:{射程:82,控制:70,初速:805,腰射:54,稳定:80}},{name:"金枪客·上缴方案",code:"6KFDO5O049H3TLFDHMKHO",stats:{射程:80,控制:76,初速:800,腰射:62,稳定:74}},{name:"金枪客·战斗方案",code:"6KFDOG0049H3TLFDHMKHO",stats:{射程:84,控制:72,初速:810,腰射:58,稳定:76}}]},
+{id:"qjb201",name:"QJB201",type:"lm",cat:"轻机枪",tier:"A+",tierL:"A+ (S+级输出)",desc:"S+级输出+无扩散BUG，赛场天王级轻机枪。火力压制能力极强，近距离到中距离都有出色的压制效果。缺点：机枪通病，机动性较差。",builds:[{name:"聪聪推荐·压制",code:"6GUMB2C0C78LK1MQ84RUR",stats:{射程:78,控制:42,初速:770,腰射:32,稳定:60}}]},
+{id:"vector",name:"Vector",type:"sm",cat:"冲锋枪",tier:"A+",tierL:"A+ (最高输出)",desc:"全游戏最高输出+4级枪最低登场率。近距离爆发力无人能及，射速极快，近身对枪优势巨大。缺点：续航差，远距离乏力。",builds:[{name:"聪聪推荐·室内近战",code:"6GUM6S80C78LK1MQ84RUR",stats:{射程:42,控制:72,初速:500,腰射:92,稳定:68}}]},
+{id:"k416",name:"K416",type:"ar",cat:"突击步枪",tier:"A+",tierL:"A+ (S9机密天王)",desc:"S9机密天王，配件价格骤减70%后性价比极高。最爽的顶配改法，中距离作战能力优秀，操控手感好。",builds:[{name:"聪聪推荐·顶配改法",code:"6GUMK280C78LK1MQ84RUR",stats:{射程:78,控制:78,初速:780,腰射:64,稳定:76}}]},
+{id:"ak12",name:"AK12",type:"ar",cat:"突击步枪",tier:"A",tierL:"A级 (超性价比)",desc:"超性价比版仅需15万，是S10赛季中性价比最高的步枪之一。AK系列优秀的单发伤害和可靠的稳定性。",builds:[{name:"超性价比版15万",code:"6KGMMB4049H3TLFDHMKHO",stats:{射程:82,控制:72,初速:800,腰射:56,稳定:74}}]},
+{id:"p90",name:"P90",type:"sm",cat:"冲锋枪",tier:"A",tierL:"A级 (性价比)",desc:"25万双S+输出，额外精校10%开镜速度。性价比极高的冲锋枪选择，大弹容+高射速，室内作战利器。",builds:[{name:"聪聪推荐·速射",code:"6GULT0C0C78LK1MQ84RUR",stats:{射程:50,控制:78,初速:540,腰射:84,稳定:74}}]},
+{id:"mp5",name:"MP5",type:"sm",cat:"冲锋枪",tier:"A",tierL:"A级",desc:"经典冲锋枪，消音室内改法。噪音小、操控好，适合室内近距离潜行作战。稳定性出色，新手也能轻松上手。",builds:[{name:"消音室内改法",code:"6GUM7GC0C78LK1MQ84RUR",stats:{射程:46,控制:84,初速:520,腰射:88,稳定:80}}]},
+{id:"scarh",name:"SCAR-H",type:"ar",cat:"突击步枪",tier:"A",tierL:"A级",desc:"经典重型步枪。大口径高伤害，架枪流首选。单发伤害优秀，中远程压制力强。缺点：射速偏慢，机动性较低。",builds:[{name:"聪聪推荐·架枪重型",code:"6GUM4RC0C78LK1MQ84RUR",stats:{射程:90,控制:56,初速:850,腰射:42,稳定:70}}]},
+{id:"m4a1",name:"M4A1",type:"ar",cat:"突击步枪",tier:"A",tierL:"A级",desc:"版本超绝性价比双托流改法，聪聪代表作之一。均衡全面的万金油步枪，适合各种场景，新手入门首选。",builds:[{name:"双托流(聪聪推荐)",code:"6GULLA80C78LK1MQ84RUR",stats:{射程:78,控制:76,初速:780,腰射:62,稳定:74}},{name:"性价比万金油",code:"6GULM0S0C78LK1MQ84RUR",stats:{射程:76,控制:78,初速:770,腰射:65,稳定:72}}]},
+{id:"akm",name:"AKM",type:"ar",cat:"突击步枪",tier:"A",tierL:"A级",desc:"经典AK系列步枪，高伤害高射程。社区热门改法，稳控压制版中远程对枪能力出色。缺点：操控性一般，压枪需要练习。",builds:[{name:"社区热门改法",code:"6GULQDG0C78LK1MQ84RUR",stats:{射程:84,控制:68,初速:800,腰射:54,稳定:74}},{name:"稳控压制版",code:"6GULRL80C78LK1MQ84RUR",stats:{射程:80,控制:72,初速:790,腰射:50,稳定:78}}]},
+{id:"ash12",name:"ASH-12",type:"ar",cat:"突击步枪",tier:"A",tierL:"A级 (金枪客)",desc:"S10赛季任务金枪客之一。大口径高伤害，操控快后坐稳。新版本穿甲弹和双头弹各有优势，金枪客任务首选上缴方案。",builds:[{name:"金枪客·上缴方案",code:"6KFDR7S049H3TLFDHMKHO",stats:{射程:86,控制:54,初速:720,腰射:38,稳定:72}},{name:"金枪客·战斗方案",code:"6KFDRC4049H3TLFDHMKHO",stats:{射程:88,控制:50,初速:730,腰射:34,稳定:74}}]},
+{id:"mp7",name:"MP7",type:"sm",cat:"冲锋枪",tier:"B+",tierL:"B+",desc:"射程翻倍加强后的小口径高爆发冲锋枪。格斗枪管改法让近战能力出色，机动性高，适合跑轰流打法。",builds:[{name:"格斗枪管改法",code:"6JQUEHS0B0GKDDOTE9T6Q",stats:{射程:44,控制:80,初速:500,腰射:86,稳定:70}}]}
+];
+var CATEGORIES=[{key:"all",label:"全部"},{key:"ar",label:"突击步枪"},{key:"sm",label:"冲锋枪"},{key:"mr",label:"射手步枪"},{key:"sr",label:"狙击枪"},{key:"lm",label:"轻机枪"}];
+var TIER_ORDER={S:0,"S+":1,"S-":2,"A+":3,A:4,"B+":5,B:6};
+function tierSort(a,b){return (TIER_ORDER[a.tier]||99)-(TIER_ORDER[b.tier]||99);}
 var STAT_MAX={射程:100,控制:100,初速:1000,腰射:100,稳定:100};
 var state={category:"all",query:""};
 function render(){
   var cat=state.category,q=state.query.trim().toLowerCase();
   var f=cat==="all"?WEAPONS.slice():WEAPONS.filter(function(w){return w.type===cat});
-  if(q){f=f.filter(function(w){if(w.name.toLowerCase().includes(q)||w.category.toLowerCase().includes(q))return true;for(var i=0;i<w.builds.length;i++){if(w.builds[i].name.toLowerCase().includes(q))return true}return false})}
-  var h='<header class="header"><h1>△ <span>三角洲行动</span> · always聪聪 改枪码</h1><div class="sub">收录 B 站 UP 主 @always聪聪 的热门武器改装方案</div><div class="credit">来源：<a href="https://news.qq.com/omn/author/8QMf3XdV7IEfvjzZ" target="_blank">always聪聪 · 腾讯新闻主页</a> · 数据更新于 2026-07-01</div></header><div class="toolbar"><div class="search-box"><i data-lucide="search"></i><input type="text" id="searchInput" placeholder="搜索武器、配置名…" value="'+escapeHtml(state.query)+'"></div><div class="tabs">'+CATEGORIES.map(function(c){return '<button class="tab'+(cat===c.key?' active':'')+'" data-cat="'+c.key+'">'+c.label+'</button>'}).join("")+'</div></div><div class="grid">';
-  if(f.length===0){h+='<div class="empty"><i data-lucide="search-x" style="width:36px;height:36px"></i><p>没有匹配的武器配置</p></div></div>'}
-  else{for(var wi=0;wi<f.length;wi++){var w=f[wi],bh='';for(var bi=0;bi<w.builds.length;bi++){var b=w.builds[bi],sh=Object.keys(b.stats).map(function(k){var mk=STAT_MAX[k]||100;return '<div class="build-stat"><span class="bs-label">'+k+'</span><span class="bs-val">'+b.stats[k]+'</span><div class="bs-bar"><div class="bs-fill" style="width:'+Math.min(100,(b.stats[k]/mk)*100)+'%"></div></div></div>'}).join("");bh+='<div class="build"><div class="build-header"><span class="build-name">'+b.name+'</span></div><div class="build-stats">'+sh+'</div><div class="code-row"><input type="text" value="'+b.code+'" readonly onclick="this.select()"><button data-code="'+b.code+'" class="copy-btn"><i data-lucide="copy" style="width:12px;height:12px"></i> 复制</button></div></div>'}h+='<div class="card type-'+w.type+'"><div class="card-head"><h2>'+w.name+'</h2><span class="type-badge">'+w.category+'</span></div>'+bh+'</div>'}h+='</div>'}
-  h+='<div class="footer-note">改枪码仅供游戏内参考 · 更多改法请在 B 站搜索 <a href="#" id="bilibiliLink">@always聪聪</a></div>';
+  if(q){f=f.filter(function(w){if(w.name.toLowerCase().includes(q)||w.cat.toLowerCase().includes(q))return true;for(var i=0;i<w.builds.length;i++){if(w.builds[i].name.toLowerCase().includes(q))return true}return false})}
+  f.sort(tierSort);
+  var h='<header class="header"><h1>△ <span>三角洲行动</span> · 武器强度排行</h1><div class="sub">@always聪聪 强度评级 + 改枪码合集</div><div class="credit">来源：<a href="https://news.qq.com/omn/author/8QMf3XdV7IEfvjzZ" target="_blank">always聪聪 · 腾讯新闻主页</a></div></header><div class="toolbar"><div class="search-box"><i data-lucide="search"></i><input type="text" id="searchInput" placeholder="搜索武器…" value="'+escapeHtml(state.query)+'"></div><div class="tabs">'+CATEGORIES.map(function(c){return '<button class="tab'+(cat===c.key?' active':'')+'" data-cat="'+c.key+'">'+c.label+'</button>'}).join("")+'</div></div><div class="legend"><span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)"></span>S+ 天王级</span><span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#4ade80,#22c55e)"></span>S 顶级</span><span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#60a5fa,#3b82f6)"></span>A 优秀</span><span class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#8892a0,#6b7280)"></span>B 一般</span></div><div class="grid">';
+  if(f.length===0){h+='<div class="empty"><i data-lucide="search-x" style="width:32px;height:32px"></i><p>没有匹配的武器</p></div></div>'}
+  else{for(var wi=0;wi<f.length;wi++){var w=f[wi],bh='';for(var bi=0;bi<w.builds.length;bi++){var b=w.builds[bi],sh=Object.keys(b.stats).map(function(k){var mk=STAT_MAX[k]||100;return '<div class="build-stat"><span class="bs-label">'+k+'</span><span class="bs-val">'+b.stats[k]+'</span><div class="bs-bar"><div class="bs-fill" style="width:'+Math.min(100,(b.stats[k]/mk)*100)+'%"></div></div></div>'}).join("");bh+='<div class="build"><div class="build-header"><span class="build-name">'+b.name+'</span></div><div class="build-stats">'+sh+'</div><div class="code-row"><input type="text" value="'+b.code+'" readonly onclick="this.select()"><button data-code="'+b.code+'" class="copy-btn"><i data-lucide="copy" style="width:11px;height:11px"></i>复制</button></div></div>'}h+='<div class="card tier-'+w.tier+'"><div class="card-head"><div class="card-head-left"><h2>'+w.name+'</h2><span class="tier-badge">'+w.tierL+'</span></div><span class="type-badge">'+w.cat+'</span></div><div class="desc">'+w.desc+'</div>'+bh+'</div>'}h+='</div>'}
+  h+='<div class="footer-note">强度评级来源于 @always聪聪 · B站搜索 <a href="#" id="bilibiliLink">always聪聪</a> 观看完整测评视频</div>';
   document.getElementById("app").innerHTML=h;if(window.lucide)lucide.createIcons();
   document.querySelectorAll(".tab").forEach(function(btn){btn.addEventListener("click",function(){state.category=btn.dataset.cat;render()})});
   document.getElementById("searchInput").addEventListener("input",function(e){state.query=e.target.value;render()});
-  document.querySelectorAll(".copy-btn").forEach(function(btn){btn.addEventListener("click",async function(){var c=btn.dataset.code;try{await navigator.clipboard.writeText(c);showToast("已复制："+c);btn.innerHTML='<i data-lucide="check" style="width:12px;height:12px"></i> 已复制';btn.classList.add("copied");if(window.lucide)lucide.createIcons();setTimeout(function(){btn.innerHTML='<i data-lucide="copy" style="width:12px;height:12px"></i> 复制';btn.classList.remove("copied");if(window.lucide)lucide.createIcons()},1800)}catch(e){var inp=btn.previousElementSibling;inp.select();document.execCommand("copy");showToast("已复制："+c)}})});
-  document.getElementById("bilibiliLink")?.addEventListener("click",function(e){e.preventDefault();showToast("B站搜索 @always聪聪，观看更多教学视频 📺")});
+  document.querySelectorAll(".copy-btn").forEach(function(btn){btn.addEventListener("click",async function(){var c=btn.dataset.code;try{await navigator.clipboard.writeText(c);showToast("已复制："+c);btn.innerHTML='<i data-lucide="check" style="width:11px;height:11px"></i>已复制';btn.classList.add("copied");if(window.lucide)lucide.createIcons();setTimeout(function(){btn.innerHTML='<i data-lucide="copy" style="width:11px;height:11px"></i>复制';btn.classList.remove("copied");if(window.lucide)lucide.createIcons()},1800)}catch(e){var inp=btn.previousElementSibling;inp.select();document.execCommand("copy");showToast("已复制："+c)}})});
+  document.getElementById("bilibiliLink")?.addEventListener("click",function(e){e.preventDefault();showToast("B站搜索 @always聪聪，观看完整测评视频 📺")});
 }
 function escapeHtml(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
 function showToast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._hid);t._hid=setTimeout(function(){t.classList.remove("show")},2000)}
